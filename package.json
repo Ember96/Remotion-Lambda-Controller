@@ -1,0 +1,63 @@
+{
+    "name": "remotion-ai-video-generator",
+    "version": "1.0.0",
+    "description": "AI-powered video generation using Remotion, AWS Lambda, and n8n integration",
+    "main": "src/index.tsx",
+    "scripts": {
+        "start": "remotion preview src/index.tsx",
+        "build": "remotion render src/index.tsx HelloWorld out/video.mp4",
+        "render:local": "ts-node scripts/render-local.ts",
+        "render:variations": "ts-node scripts/render-local.ts --variations",
+        "invoke": "ts-node scripts/invoke-lambda.ts --example",
+        "invoke:batch": "ts-node scripts/invoke-lambda.ts --batch",
+        "deploy": "ts-node scripts/deploy.ts",
+        "deploy:controller": "ts-node scripts/deploy-controller.ts",
+        "deploy:controller:simple": "ts-node scripts/deploy-controller-simple.ts",
+        "ai:deploy-api": "ts-node src/api/ai-deploy-api.ts",
+        "ai:test": "ts-node scripts/test-ai-workflow.ts",
+        "test:templates": "ts-node scripts/test-templates.ts",
+        "upgrade": "remotion upgrade",
+        "test": "eslint src --ext ts,tsx,js,jsx",
+        "lint": "eslint src --ext ts,tsx,js,jsx",
+        "deploy:remote": "./scripts/deploy-remote.sh",
+        "deploy:nixos": "./scripts/deploy-nixos.sh",
+        "deploy:local": "./scripts/deploy-local.sh"
+    },
+    "keywords": [
+        "remotion",
+        "video-generation",
+        "ai",
+        "aws-lambda",
+        "n8n",
+        "automation",
+        "react"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@remotion/lambda": "latest",
+        "@remotion/zod-types": "latest",
+        "express": "^4.18.2",
+        "react": "^18.0.0",
+        "react-dom": "^18.0.0",
+        "remotion": "latest",
+        "zod": "^3.0.0"
+    },
+    "devDependencies": {
+        "@aws-sdk/client-iam": "^3.980.0",
+        "@aws-sdk/client-lambda": "^3.980.0",
+        "@remotion/eslint-config": "latest",
+        "@types/archiver": "^7.0.0",
+        "@types/express": "^4.17.21",
+        "@types/react": "^18.0.0",
+        "@types/web": "^0.0.69",
+        "archiver": "^7.0.1",
+        "dotenv": "^17.2.3",
+        "eslint": "^8.0.0",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.0.0"
+    },
+    "engines": {
+        "node": ">=18.0.0"
+    }
+}
